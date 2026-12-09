@@ -1,0 +1,114 @@
+** Simulation **
+
+= Time 1 =
+
+Event 'addroute' occurring at time 1 with parameters ['prov0', '0.0.0.0/0', 'A', True, None]
+Event 'addroute' occurring at time 1 with parameters ['peer1', '4.4.4.0/22', 'X', True, None]
+Event 'addroute' occurring at time 1 with parameters ['prov0', '4.4.4.0/22', 'A X', True, None]
+Event 'addroute' occurring at time 1 with parameters ['peer1', '2.2.2.0/24', 'X Y Z', True, None]
+Event 'addroute' occurring at time 1 with parameters ['prov0', '2.2.2.0/24', 'A X Y Z', True, None]
+Event 'addroute' occurring at time 1 with parameters ['cust0', '2.2.3.0/24 2.2.128.0/17', 'C C', True, None]
+
+
+= Time 2 =
+
+
+= Time 3 =
+
+
+= Time 4 =
+
+FIB router r0
+0.0.0.0/0 via r0-pr0
+2.2.2.0/24 via r0-pe1
+2.2.3.0/24 via r0-c0
+2.2.128.0/17 via r0-c0
+4.4.4.0/22 via r0-pe1
+
+FIB router prov0
+0.0.0.0/0 directly connected
+2.2.2.0/24 directly connected
+2.2.3.0/24 via prov0-eth0
+2.2.128.0/17 via prov0-eth0
+4.4.4.0/22 directly connected
+
+FIB router peer1
+2.2.2.0/24 directly connected
+2.2.3.0/24 via peer1-eth0
+2.2.128.0/17 via peer1-eth0
+4.4.4.0/22 directly connected
+
+FIB router cust0
+0.0.0.0/0 via cust0-i0
+2.2.2.0/24 via cust0-i0
+2.2.3.0/24 directly connected
+2.2.128.0/17 directly connected
+4.4.4.0/22 via cust0-i0
+
+
+= Time 5 =
+
+
+= Time 6 =
+
+Setting link (r0.r0-pe1 <--> peer1.peer1-eth0) DOWN
+
+
+= Time 7 =
+
+
+= Time 8 =
+
+
+= Time 9 =
+
+
+= Time 10 =
+
+FIB router r0
+0.0.0.0/0 via r0-pr0
+2.2.2.0/24 via r0-pr0
+2.2.3.0/24 via r0-c0
+2.2.128.0/17 via r0-c0
+4.4.4.0/22 via r0-pr0
+
+FIB router prov0
+0.0.0.0/0 directly connected
+2.2.2.0/24 directly connected
+2.2.3.0/24 via prov0-eth0
+2.2.128.0/17 via prov0-eth0
+4.4.4.0/22 directly connected
+
+FIB router peer1
+2.2.2.0/24 directly connected
+4.4.4.0/22 directly connected
+
+FIB router cust0
+0.0.0.0/0 via cust0-i0
+2.2.2.0/24 via cust0-i0
+2.2.3.0/24 directly connected
+2.2.128.0/17 directly connected
+4.4.4.0/22 via cust0-i0
+
+
+= Time 11 =
+
+
+= Time 12 =
+
+
+= Time 13 =
+
+
+= Time 14 =
+
+
+
+** Simulation Report **
+
+Path revenues per time step: [0, 0, 0, 166, 166, -63, 81, 81, 81, 81, 81, 81, 81, 81]
+Total path revenues: 917
+Total number of messages sent by EGP routers: 4
+Total revenues: 909
+
+

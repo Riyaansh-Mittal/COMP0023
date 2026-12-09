@@ -1,0 +1,76 @@
+** Simulation **
+
+= Time 1 =
+
+Event 'addroute' occurring at time 1 with parameters ['prov0', '200.0.0.0/24', 'A D', True, None]
+Event 'addroute' occurring at time 1 with parameters ['peer1', '100.0.0.0/24', 'X Z', True, None]
+Event 'addroute' occurring at time 1 with parameters ['cust0', '100.0.0.0/24', 'C Z', True, None]
+
+
+= Time 2 =
+
+
+= Time 3 =
+
+
+= Time 4 =
+
+FIB router r0
+100.0.0.0/24 via r0-c0
+200.0.0.0/24 via r0-pr0
+
+FIB router prov0
+100.0.0.0/24 via prov0-eth0
+200.0.0.0/24 directly connected
+
+FIB router peer1
+100.0.0.0/24 via peer1-eth0
+
+FIB router cust0
+100.0.0.0/24 directly connected
+200.0.0.0/24 via cust0-i0
+
+
+= Time 5 =
+
+
+= Time 6 =
+
+
+= Time 7 =
+
+
+= Time 8 =
+
+AS graph inferred by r0:
+O --> A
+X <-> O
+O <-- C
+D <-> A (*)
+Z --> X
+Z --> C
+
+
+= Time 9 =
+
+
+= Time 10 =
+
+
+
+** Simulation Report **
+
+AS graph inferred by r0 at time 8:
+O --> A
+X <-> O
+O <-- C
+D <-> A (*)
+Z --> X
+Z --> C
+
+Path revenues per time step: [0, 0, 0, 10, 10, 10, 10, 10, 10, 10]
+Total path revenues: 70
+Total number of messages sent by EGP routers: 3
+Total revenues: 64
+
+

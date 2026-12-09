@@ -1,0 +1,84 @@
+** Simulation **
+
+= Time 1 =
+
+Event 'addroute' occurring at time 1 with parameters ['prov0', '100.0.0.0/8', 'A', True, None]
+Event 'addroute' occurring at time 1 with parameters ['cust0', '2.2.2.0/24 2.2.4.0/24', 'Z', True, None]
+
+
+= Time 2 =
+
+
+= Time 3 =
+
+
+= Time 4 =
+
+
+= Time 5 =
+
+
+= Time 6 =
+
+FIB router prov0
+2.2.2.0/24 via prov0-eth0
+2.2.4.0/24 via prov0-eth0
+100.0.0.0/8 directly connected
+
+FIB router cust0
+2.2.2.0/24 directly connected
+2.2.4.0/24 directly connected
+100.0.0.0/8 via cust0-eth0
+
+FIB router r0
+2.2.2.0/24 via r0-eth1
+2.2.4.0/24 via r0-eth1
+100.0.0.0/8 via r0-eth0
+
+
+= Time 7 =
+
+
+= Time 8 =
+
+
+= Time 9 =
+
+
+= Time 10 =
+
+Event 'unsaferoute' occurring at time 10 with parameters ['cust0', '100.0.0.0/8', 'Z K L O A', False]
+
+
+= Time 11 =
+
+
+= Time 12 =
+
+AS graph inferred by r0:
+O --> A
+Z --> O
+
+
+= Time 13 =
+
+
+= Time 14 =
+
+
+= Time 15 =
+
+
+
+** Simulation Report **
+
+AS graph inferred by r0 at time 12:
+O --> A
+Z --> O
+
+Path revenues per time step: [0, 0, 0, 59, 59, 59, 59, 59, 59, 59, 59, 59, 59, 59, 59]
+Total path revenues: 708
+Total number of messages sent by EGP routers: 2
+Total revenues: 704
+
+

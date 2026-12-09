@@ -1,0 +1,138 @@
+** Simulation **
+
+= Time 1 =
+
+Event 'addroute' occurring at time 1 with parameters ['prov0', '100.0.0.0/8', 'A', True, None]
+Event 'addroute' occurring at time 1 with parameters ['peer1', '4.4.4.0/22', 'X', True, None]
+Event 'addroute' occurring at time 1 with parameters ['prov0', '4.4.4.0/22', 'A X', True, None]
+Event 'addroute' occurring at time 1 with parameters ['cust0', '12.0.0.0/24', 'C Z', True, None]
+Event 'addroute' occurring at time 1 with parameters ['prov0', '12.0.0.0/24', 'A Y Z', True, None]
+
+
+= Time 2 =
+
+
+= Time 3 =
+
+
+= Time 4 =
+
+FIB router r0
+4.4.4.0/22 via r0-pe1
+12.0.0.0/24 via r0-c0
+100.0.0.0/8 via r0-pr0
+
+FIB router prov0
+4.4.4.0/22 directly connected
+12.0.0.0/24 via prov0-eth0
+100.0.0.0/8 directly connected
+
+FIB router peer1
+4.4.4.0/22 directly connected
+12.0.0.0/24 via peer1-eth0
+
+FIB router cust0
+4.4.4.0/22 via cust0-i0
+12.0.0.0/24 directly connected
+100.0.0.0/8 via cust0-i0
+
+
+= Time 5 =
+
+
+= Time 6 =
+
+
+= Time 7 =
+
+Event 'addroute' occurring at time 7 with parameters ['cust0', '12.0.0.0/24', 'C R Z', False, 'always']
+
+
+= Time 8 =
+
+Event: Sending one data packet from 4.4.4.2 to 12.0.0.12
+Router peer1: Sent NEW packet <type data src 4.4.4.2:5001 dst 12.0.0.12:8080 ttl 254 seq 1> over outgoing interface peer1-eth0
+FIB router r0
+4.4.4.0/22 via r0-pe1
+12.0.0.0/24 via r0-c0
+100.0.0.0/8 via r0-pr0
+
+FIB router prov0
+4.4.4.0/22 directly connected
+12.0.0.0/24 via prov0-eth0
+100.0.0.0/8 directly connected
+
+FIB router peer1
+4.4.4.0/22 directly connected
+12.0.0.0/24 via peer1-eth0
+
+FIB router cust0
+4.4.4.0/22 via cust0-i0
+12.0.0.0/24 directly connected
+100.0.0.0/8 via cust0-i0
+
+
+= Time 9 =
+
+FIB router r0
+4.4.4.0/22 via r0-pe1
+100.0.0.0/8 via r0-pr0
+
+FIB router prov0
+4.4.4.0/22 directly connected
+12.0.0.0/24 via prov0-eth0
+100.0.0.0/8 directly connected
+
+FIB router peer1
+4.4.4.0/22 directly connected
+12.0.0.0/24 via peer1-eth0
+
+FIB router cust0
+4.4.4.0/22 via cust0-i0
+12.0.0.0/24 directly connected
+100.0.0.0/8 via cust0-i0
+
+Router r0: No outgoing interfaces, DROP packet <type data src 4.4.4.2:5001 dst 12.0.0.12:8080 ttl 254 seq 1 path (peer1->r0)>
+
+
+= Time 10 =
+
+FIB router r0
+4.4.4.0/22 via r0-pe1
+100.0.0.0/8 via r0-pr0
+
+FIB router prov0
+4.4.4.0/22 directly connected
+12.0.0.0/24 directly connected
+100.0.0.0/8 directly connected
+
+FIB router peer1
+4.4.4.0/22 directly connected
+
+FIB router cust0
+4.4.4.0/22 via cust0-i0
+12.0.0.0/24 directly connected
+100.0.0.0/8 via cust0-i0
+
+
+= Time 11 =
+
+
+= Time 12 =
+
+
+= Time 13 =
+
+
+= Time 14 =
+
+
+
+** Simulation Report **
+
+Path revenues per time step: [0, 0, 76, 76, 76, 76, -82, -82, 46, 46, 46, 46, 46, 46]
+Total path revenues: 416
+Total number of messages sent by EGP routers: 6
+Total revenues: 404
+
+
